@@ -1,0 +1,382 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Tajawal:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html, #root {
+  height: 100%;
+  font-family: 'Tajawal', 'Lora', Georgia, serif;
+  overflow: hidden;
+}
+
+/* ── Dreamy background ── */
+.app-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fdf6ff;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob-1 {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, #f9c6e0 0%, transparent 70%);
+  top: -120px; left: -100px;
+}
+
+.blob-2 {
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, #d4b8f5 0%, transparent 70%);
+  bottom: -100px; right: -80px;
+}
+
+.blob-3 {
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, #fde8a0 0%, transparent 70%);
+  top: 40%; left: 55%;
+  transform: translate(-50%, -50%);
+}
+
+.blob-4 {
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, #b8e0fb 0%, transparent 70%);
+  bottom: 15%; left: 8%;
+}
+
+/* ── Content layer ── */
+.content-layer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.5rem;
+  min-height: 100vh;
+}
+
+/* ── Center layout ── */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 460px;
+}
+
+/* ── Glass card ── */
+.card {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 8px 32px rgba(180, 140, 220, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 2.4rem 2.2rem;
+  border-radius: 28px;
+  text-align: center;
+  width: 100%;
+  line-height: 2;
+  font-size: 1.2rem;
+  color: #3a2d4a;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+
+/* ── Glass button (primary) ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 2.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 18px rgba(200, 150, 230, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #6b3fa0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  letter-spacing: 0.02em;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 6px 24px rgba(180, 120, 220, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* ── Nav buttons (corners) ── */
+.nav {
+  position: fixed;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 6px 24px rgba(180, 140, 220, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(200, 160, 240, 0.08);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), background 0.18s ease, box-shadow 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* for tooltip positioning */
+  overflow: visible;
+}
+
+.nav:hover {
+  transform: scale(1.12);
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 10px 32px rgba(180, 120, 230, 0.26),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+.nav:active { transform: scale(0.94); }
+
+.nav-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(140, 80, 200, 0.2));
+}
+
+/* Tooltip */
+.nav-tooltip {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 16px rgba(180, 130, 220, 0.18);
+  color: #6b3fa0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.nav:hover .nav-tooltip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Tooltip placement per corner */
+.top-left  { top: 14px; left: 14px; }
+.top-right { top: 14px; right: 14px; }
+.bottom-right { bottom: 14px; right: 14px; }
+
+.top-left .nav-tooltip {
+  top: calc(100% + 8px);
+  left: 0;
+}
+
+.top-right .nav-tooltip {
+  top: calc(100% + 8px);
+  right: 0;
+}
+
+.bottom-right .nav-tooltip {
+  bottom: calc(100% + 8px);
+  right: 0;
+}
+
+/* ── Scroll container (All page) ── */
+.scroll-container {
+  max-height: 82vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 32px rgba(180, 140, 220, 0.1);
+  padding: 1.8rem 1.6rem;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 480px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 140, 220, 0.3) transparent;
+}
+
+.scroll-container::-webkit-scrollbar { width: 4px; }
+.scroll-container::-webkit-scrollbar-track { background: transparent; }
+.scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(180, 140, 220, 0.35);
+  border-radius: 99px;
+}
+
+.scroll-container h3 {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a07cc0;
+  margin-bottom: 1rem;
+  margin-top: 0.5rem;
+}
+
+.scroll-container h3:not(:first-child) {
+  margin-top: 1.8rem;
+}
+
+/* ── Add page ── */
+.add-card {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 8px 32px rgba(180, 140, 220, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 2.2rem 2rem;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.add-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a07cc0;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.add-title {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #3a2d4a;
+  margin-bottom: 0.3rem;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(220, 190, 255, 0.5);
+  border-radius: 16px;
+  resize: none;
+  font-size: 1.05rem;
+  font-family: 'Tajawal', 'Lora', Georgia, serif;
+  color: #3a2d4a;
+  line-height: 1.85;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  direction: rtl;
+}
+
+.textarea::placeholder {
+  color: #c4addc;
+}
+
+.textarea:focus {
+  border-color: rgba(180, 130, 240, 0.6);
+  box-shadow: 0 0 0 3px rgba(200, 160, 250, 0.12);
+}
+
+/* ── Editable item ── */
+.editable-row {
+  padding: 0.65rem 0.3rem;
+  border-bottom: 1px solid rgba(200, 170, 240, 0.15);
+  cursor: pointer;
+  transition: background 0.15s;
+  border-radius: 8px;
+}
+
+.editable-row:hover {
+  background: rgba(230, 210, 255, 0.18);
+}
+
+.dim {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: #7a6690;
+  padding: 0.5rem 0.3rem;
+  border-bottom: 1px solid rgba(200, 170, 240, 0.12);
+  direction: rtl;
+}
+
+.input {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(200, 160, 240, 0.5);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: 'Tajawal', 'Lora', Georgia, serif;
+  color: #3a2d4a;
+  outline: none;
+  direction: rtl;
+}
+
+.input:focus {
+  border-color: rgba(180, 130, 240, 0.65);
+  box-shadow: 0 0 0 3px rgba(200, 160, 250, 0.12);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .card {
+    font-size: 1.05rem;
+    padding: 2rem 1.6rem;
+    line-height: 2;
+  }
+
+  .blob-1 { width: 340px; height: 340px; }
+  .blob-2 { width: 300px; height: 300px; }
+  .blob-3 { width: 240px; height: 240px; }
+  .blob-4 { width: 180px; height: 180px; }
+}
+
+@media (min-width: 1200px) {
+  .card { font-size: 1.25rem; }
+  .blob-1 { width: 700px; height: 700px; }
+  .blob-2 { width: 650px; height: 650px; }
+}
